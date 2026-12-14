@@ -1,0 +1,21 @@
+[project]
+name = "decant-gateway"
+version = "0.1.0"
+description = "Decant LLM gateway: proxies OpenAI and Anthropic calls and records traces"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "asyncpg>=0.30.0",
+    "clickhouse-connect>=1.12.0",
+    "fastapi>=0.162.5",
+    "decant-shared",
+    "httpx>=0.28.1",
+    "pydantic-settings>=2.10.1",
+    "redis>=8.2.0",
+    "requests>=2.34.2",
+    "sqlalchemy[asyncio]>=2.1.9",
+    "uvicorn>=0.54.0",
+]
+
+[tool.uv.sources]
+decant-shared = { path = "../shared" }

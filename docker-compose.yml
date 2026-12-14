@@ -1,0 +1,132 @@
+# Decant: copy .env.example to .env, fill it in, then `docker compose up -d`.
+#
+# COMPOSE_PROFILES in .env picks which bundled services run:
+#   postgres, redis, clickhouse  run them here (leave one out to use your own or a managed one)
+#   judge                        run the d1 judge here on CPU (leave out to point JUDGE_URL elsewhere)
+# The app services (migrations, gateway, backend, scheduler, web) always run.
+
+x-app: &app
+  env_file: .env
+  restart: unless-stopped
+
+# Bundled databases are optional, so app services only wait for the ones that are running.
+x-wait-for-stores: &wait-for-stores
+  postgres:
+    condition: service_healthy
+    required: false
+  clickhouse:
+    condition: service_healthy
+    required: false
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    profiles: [postgres]
+    env_file: .env
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    profiles: [redis]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8-alpine
+    profiles: [clickhouse]
+    environment:
+      CLICKHOUSE_USER: ${CLICKHOUSE_USERNAME}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+    ulimits:
+      nofile: { soft: 262144, hard: 262144 }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8123/ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  judge:
+    build: { context: ., dockerfile: judge/Dockerfile }
+    profiles: [judge]
+    env_file: .env
+    volumes:
+      - judge-models:/models
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20m # first start downloads the model
+    restart: unless-stopped
+
+  migrate-postgres:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    env_file: .env
+    command: ["uv", "run", "--no-sync", "alembic", "upgrade", "head"]
+    depends_on: *wait-for-stores
+    restart: "no"
+
+  
+  migrate-clickhouse:
+    build: { context: ., dockerfile: gateway/Dockerfile }
+    env_file: .env
+    command: ["uv", "run", "--no-sync", "python", "seed_clickhouse.py"]
+    depends_on: *wait-for-stores
+    restart: "no"
+
+  gateway:
+    <<: *app
+    build: { context: ., dockerfile: gateway/Dockerfile }
+    ports:
+      - "${GATEWAY_PORT:-4002}:4002"
+    depends_on:
+      migrate-postgres: { condition: service_completed_successfully }
+      migrate-clickhouse: { condition: service_completed_successfully }
+      redis: { condition: service_healthy, required: false }
+
+  backend:
+    <<: *app
+    build: { context: ., dockerfile: backend/Dockerfile }
+    depends_on:
+      migrate-postgres: { condition: service_completed_successfully }
+      migrate-clickhouse: { condition: service_completed_successfully }
+
+  scheduler:
+    <<: *app
+    build: { context: ., dockerfile: backend/Dockerfile }
+    command: ["uv", "run", "--no-sync", "python", "-m", "app.scheduler"]
+    depends_on:
+      migrate-postgres: { condition: service_completed_successfully }
+      migrate-clickhouse: { condition: service_completed_successfully }
+      judge: { condition: service_healthy, required: false }
+
+  web:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  redis-data:
+  clickhouse-data:
+  judge-models:

@@ -1,0 +1,28 @@
+[project]
+name = "decant-judge"
+version = "0.1.0"
+description = "d1-2B trace judge served over HTTP for the Decant grading scheduler"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "torch",
+    "torchvision",
+    "pillow",
+    "transformers>=5.19,<5.25",  # 5.25+ installs `kernels`, which rejects d1's remote code
+    "huggingface-hub",
+]
+
+[tool.uv]
+package = false
+
+# Linux gets the CPU-only PyTorch build: the default one bundles several GB of NVIDIA libraries
+# that a CPU server never uses. macOS wheels from PyPI already run on CPU and Apple GPUs.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

@@ -1,0 +1,27 @@
+# Secrets: every .env in any package. Commit .env.example files only.
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python
+__pycache__/
+*.py[oc]
+.venv/
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# Local scratch script for trying the gateway (may hold a real key)
+/test.py

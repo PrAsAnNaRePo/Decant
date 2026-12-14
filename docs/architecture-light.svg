@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>How Decant works</title>
+<defs><marker id="head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.5 1.5 8.5 5 1.5 8.5" fill="none" stroke="#3e4a36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="40.75" y="40.75" width="198.5" height="62.5" rx="4" fill="none" stroke="#757c6c" stroke-width="1.5" stroke-dasharray="5 4"/><text x="140.0" y="68" text-anchor="middle" font-size="15" font-weight="600" fill="#191c17">Your app</text><text x="140.0" y="87" text-anchor="middle" font-size="12" fill="#62695b">OpenAI or Anthropic SDK</text>
+<rect x="380" y="40" width="200" height="64" rx="4" fill="#1b1f1a"/><text x="480.0" y="68" text-anchor="middle" font-size="15" font-weight="600" fill="#eef0e6">Gateway</text><text x="480.0" y="87" text-anchor="middle" font-size="12" fill="#aab0a1">records every call</text>
+<rect x="720.75" y="40.75" width="198.5" height="62.5" rx="4" fill="none" stroke="#757c6c" stroke-width="1.5" stroke-dasharray="5 4"/><text x="820.0" y="68" text-anchor="middle" font-size="15" font-weight="600" fill="#191c17">Model provider</text><text x="820.0" y="87" text-anchor="middle" font-size="12" fill="#62695b">OpenAI, Anthropic, local</text>
+<line x1="248" y1="72" x2="372" y2="72" stroke="#3e4a36" stroke-width="1.5" stroke-linecap="round" marker-end="url(#head)" marker-start="url(#head)"/>
+<text x="310" y="62" text-anchor="middle" font-size="11.5" fill="#4e5549">same API</text>
+<line x1="588" y1="72" x2="712" y2="72" stroke="#3e4a36" stroke-width="1.5" stroke-linecap="round" marker-end="url(#head)" marker-start="url(#head)"/>
+<text x="650" y="62" text-anchor="middle" font-size="11.5" fill="#4e5549">forwarded</text>
+<rect x="40" y="178" width="880" height="128" rx="6" fill="#f1f2eb" stroke="#d2d5c5"/>
+<text x="60" y="200" text-anchor="start" font-size="11.5" fill="#4e5549">Storage</text>
+<rect x="60" y="216" width="410" height="64" rx="4" fill="#ffffff" stroke="#c3c7b6"/><text x="265.0" y="244" text-anchor="middle" font-size="15" font-weight="600" fill="#191c17">ClickHouse</text><text x="265.0" y="263" text-anchor="middle" font-size="12" fill="#62695b">traces, payloads, judge grades</text>
+<rect x="490" y="216" width="410" height="64" rx="4" fill="#ffffff" stroke="#c3c7b6"/><text x="695.0" y="244" text-anchor="middle" font-size="15" font-weight="600" fill="#191c17">Postgres</text><text x="695.0" y="263" text-anchor="middle" font-size="12" fill="#62695b">projects, keys, rules, datasets</text>
+<line x1="480" y1="112" x2="480" y2="170" stroke="#3e4a36" stroke-width="1.5" stroke-linecap="round" marker-end="url(#head)"/>
+<text x="492" y="145" text-anchor="start" font-size="11.5" fill="#4e5549">writes traces, checks keys</text>
+<rect x="40" y="380" width="170" height="64" rx="4" fill="#1b1f1a"/><text x="125.0" y="408" text-anchor="middle" font-size="15" font-weight="600" fill="#eef0e6">Web UI</text><text x="125.0" y="427" text-anchor="middle" font-size="12" fill="#aab0a1">evals, datasets</text>
+<rect x="270" y="380" width="200" height="64" rx="4" fill="#1b1f1a"/><text x="370.0" y="408" text-anchor="middle" font-size="15" font-weight="600" fill="#eef0e6">Backend</text><text x="370.0" y="427" text-anchor="middle" font-size="12" fill="#aab0a1">API for the web UI</text>
+<rect x="530" y="380" width="180" height="64" rx="4" fill="#1b1f1a"/><text x="620.0" y="408" text-anchor="middle" font-size="15" font-weight="600" fill="#eef0e6">Scheduler</text><text x="620.0" y="427" text-anchor="middle" font-size="12" fill="#aab0a1">grades waiting traces</text>
+<rect x="760" y="380" width="160" height="64" rx="4" fill="#1b1f1a"/><text x="840.0" y="408" text-anchor="middle" font-size="15" font-weight="600" fill="#eef0e6">Judge</text><text x="840.0" y="427" text-anchor="middle" font-size="12" fill="#aab0a1">d1-2B model</text>
+<line x1="218" y1="412" x2="262" y2="412" stroke="#3e4a36" stroke-width="1.5" stroke-linecap="round" marker-end="url(#head)"/>
+<line x1="370" y1="372" x2="370" y2="314" stroke="#3e4a36" stroke-width="1.5" stroke-linecap="round" marker-end="url(#head)" marker-start="url(#head)"/>
+<text x="382" y="347" text-anchor="start" font-size="11.5" fill="#4e5549">reads and writes</text>
+<line x1="620" y1="372" x2="620" y2="314" stroke="#3e4a36" stroke-width="1.5" stroke-linecap="round" marker-end="url(#head)" marker-start="url(#head)"/>
+<text x="632" y="347" text-anchor="start" font-size="11.5" fill="#4e5549">traces in, grades out</text>
+<line x1="718" y1="412" x2="752" y2="412" stroke="#3e4a36" stroke-width="1.5" stroke-linecap="round" marker-end="url(#head)" marker-start="url(#head)"/>
+<line x1="370" y1="452" x2="370" y2="488" stroke="#3e4a36" stroke-width="1.5" stroke-linecap="round" marker-end="url(#head)"/>
+<text x="370" y="512" text-anchor="middle" font-size="13" font-weight="600" fill="#191c17">JSONL datasets for fine-tuning</text>
+<rect x="760" y="497" width="14" height="14" rx="2" fill="#1b1f1a"/>
+<text x="782" y="508" text-anchor="start" font-size="11.5" fill="#4e5549">Decant</text>
+<rect x="845.75" y="497.75" width="12.5" height="12.5" rx="2" fill="none" stroke="#757c6c" stroke-width="1.5" stroke-dasharray="3 2.5"/>
+<text x="866" y="508" text-anchor="start" font-size="11.5" fill="#4e5549">Yours</text>
+</svg>

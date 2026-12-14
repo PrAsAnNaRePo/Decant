@@ -1,0 +1,33 @@
+[project]
+name = "decant-backend"
+version = "0.1.0"
+description = "Decant control-plane API"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "apscheduler>=3.11.3",
+    "argon2-cffi>=25.1.0",
+    "asyncpg>=0.30.0",
+    "clickhouse-connect[async]>=1.12.0",
+    "fastapi>=0.162.5",
+    "decant-shared",
+    "httpx>=0.29.0",
+    "itsdangerous>=2.2.0",
+    "pydantic-settings>=2.10.1",
+    "sqlalchemy[asyncio]>=2.1.9",
+    "uvicorn>=0.54.0",
+    "alembic>=1.20.1",
+]
+
+[tool.uv.sources]
+decant-shared = { path = "../shared", editable = true }
+
+[dependency-groups]
+dev = [
+    "aiosqlite>=0.21.0",
+    "pytest>=8.4.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

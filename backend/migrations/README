@@ -1,0 +1,7 @@
+Postgres schema migrations (Alembic).
+
+Apply:            uv run alembic upgrade head
+After a model change in shared/decant_shared/models.py:
+                  uv run alembic revision --autogenerate -m "what changed"
+                  then read the new file in versions/ before committing; autogenerate misses
+                  renames (it sees a drop + add) and server-side defaults.
